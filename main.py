@@ -10,6 +10,9 @@ import os
 
 LINE = "small refactor: touched 214 files, changed nothing important, would do it again"
 
+# The gate requires one line of 1-199 characters: refuse to write anything else.
+assert "\n" not in LINE and 1 <= len(LINE) <= 199, "entry line must be a single line of 1-199 characters"
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
